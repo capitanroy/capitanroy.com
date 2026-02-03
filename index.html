@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I'm Building My Own Publishing Platform (Yes, I Know) / capitanroy.com</title>
+  <meta name="description" content="I want to publish maritime research online. There are approximately 4,000 tools that do this. So naturally, I'm building my own platform from scratch.">
+  <meta name="author" content="Roy">
+
+  <!-- Open Graph for LinkedIn sharing -->
+  <meta property="og:title" content="Why I'm Building My Own Publishing Platform (Yes, I Know)">
+  <meta property="og:description" content="I want to publish maritime research online. There are approximately 4,000 tools that do this. So naturally, I'm building my own platform from scratch. This is not the rational choice. I'm going to do it anyway.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://capitanroy.com">
+  <meta property="og:site_name" content="capitanroy.com">
+  <meta property="article:published_time" content="2026-02-03">
+  <meta property="article:author" content="Roy">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Why I'm Building My Own Publishing Platform (Yes, I Know)">
+  <meta name="twitter:description" content="I want to publish maritime research online. There are approximately 4,000 tools that do this. So naturally, I'm building my own platform from scratch.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FAFAF7;
+      --text: #1E1E1E;
+      --text-light: #6B6B6B;
+      --heading: #111111;
+      --accent: #1B3A4B;
+      --rule: #E0DDD8;
+      --link-hover: #2C5F8A;
+    }
+
+    html {
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-optical-sizing: auto;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      border-top: 4px solid var(--accent);
+    }
+
+    .site-header {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+    }
+
+    .site-header a {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .site-header a:hover {
+      color: var(--text);
+    }
+
+    article {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .article-meta {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--heading);
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 650;
+      line-height: 1.3;
+      color: var(--heading);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.005em;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+    }
+
+    .lede {
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+
+    strong {
+      font-weight: 650;
+      color: var(--heading);
+    }
+
+    a {
+      color: var(--text);
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+
+    a:hover {
+      text-decoration-color: var(--link-hover);
+      color: var(--link-hover);
+    }
+
+    ul {
+      margin-bottom: 1.15rem;
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 0.6rem;
+      padding-left: 0.3rem;
+    }
+
+    li::marker {
+      color: var(--text-light);
+    }
+
+    .pull-quote {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--heading);
+      margin: 2rem 0;
+    }
+
+    .dialogue {
+      border-left: 2px solid var(--rule);
+      padding-left: 1.2rem;
+      margin: 1.5rem 0;
+      color: var(--text);
+    }
+
+    .dialogue p:last-child {
+      margin-bottom: 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 3rem 0;
+    }
+
+    .bio {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .bio a {
+      color: var(--text-light);
+    }
+
+    .bio a:hover {
+      color: var(--link-hover);
+    }
+
+    @media (max-width: 600px) {
+      html {
+        font-size: 17px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .site-header {
+        padding-top: 1.8rem;
+      }
+
+      article {
+        padding: 1.8rem 1.25rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/">capitanroy.com</a>
+  </header>
+
+  <article>
+    <div class="article-meta">3 February 2026</div>
+
+    <h1>Why I'm Building My Own Publishing Platform (Yes, I Know)</h1>
+
+    <p class="lede">I want to publish maritime research online.</p>
+
+    <p>There are approximately 4,000 tools that do this. Ghost is beautiful. Astro is fast. Hugo builds a site before you've finished blinking. WordPress has been doing this since before some of my cadets were born. Medium will even find you an audience, as long as you don't mind your readers hitting a paywall on someone else's terms.</p>
+
+    <p>So naturally, I'm building my own platform from scratch. This is not the rational choice. I'm going to do it anyway.</p>
+
+    <h2>The Itch</h2>
+
+    <p>My background is in dynamic positioning. DP is the system that keeps vessels exactly where they need to be while doing things like subsea construction, pipe laying, or heavy lifting. It's a world of dense regulatory frameworks, technical procedures, and documents that reference other documents that reference other documents. I want to write about it. Not social media posts, but long-form, structured research with proper numbered sections, data tables, technical diagrams, cross-references, and the occasional equation for when I'm feeling fancy.</p>
+
+    <p>And I want it on my own domain, under my own control, looking exactly how I want it to look.</p>
+
+    <div class="dialogue">
+      <p>"So use Ghost," you say. And you're right, I probably should. Ghost's editor is genuinely lovely. But Ghost thinks in blog posts and newsletters. My writing thinks in numbered sections and cross-referenced regulatory frameworks. These are not the same shape.</p>
+    </div>
+
+    <div class="dialogue">
+      <p>"Fine, use Astro with some Markdown files." Also reasonable. I've actually gone pretty far down this road. But here's what happens: you start with clean Markdown, then you need a callout box, so you add some custom syntax. Then you need a cross-reference to another document, so you invent a convention. Then you need a sortable data table, so you bolt on a component. Then you need the same background section to appear in three different articles without copy-pasting it, and suddenly you're maintaining a bespoke content system held together by filename conventions and good intentions.</p>
+    </div>
+
+    <p>I've been down that road. The destination is not great.</p>
+
+    <h2>The Actual Problem</h2>
+
+    <p>What I really want is deceptively simple:</p>
+
+    <p class="pull-quote">A publishing tool that takes structured content seriously.</p>
+
+    <p>Not "structured" as in "has headings and bullet points." Structured as in:</p>
+
+    <ul>
+      <li>Every section is its own versioned unit that I can reuse across documents</li>
+      <li>Cross-references between documents are real typed links, not strings I'll have to fix when I rename something</li>
+      <li>The formatting I can use is deliberately constrained so that everything I publish looks consistent, whether I wrote it on a Monday morning with coffee or a Friday evening without</li>
+      <li>The content is stored in a way that's useful beyond just rendering HTML. Searchable, queryable, ready for whatever I want to do with it next</li>
+      <li>I can see how my documents relate to each other, what references what, where the same concept appears in different contexts</li>
+    </ul>
+
+    <p>That last point matters more than it might seem. Maritime regulatory knowledge isn't a collection of independent articles. It's a graph. An IMO resolution informs a class society's rules, which constrain an operator's procedures, which reference equipment specifications, which trace back to the original regulation. If your publishing tool can't represent relationships, you're flattening something that isn't flat.</p>
+
+    <h2>So What Am I Actually Building?</h2>
+
+    <p>The project is called <strong>Manifest</strong>, named after the maritime document that lists everything a vessel carries. Which is more or less what this does: it assembles structured sections into published documents.</p>
+
+    <p>The core idea is an <strong>assembly pattern</strong>. Content is written as atomic, reusable sections. A published document is an assembly: a tree that says "put this section here, that section there, number them like this." The sections don't know what document they'll end up in. The assembly decides.</p>
+
+    <p>This is comically over-engineered for a personal blog. I'm aware. But the architecture costs me almost nothing extra to implement, and it means that when I inevitably want to do more complex things (compose multi-part research series, maintain living documents that evolve over time, reuse the same foundational explanations across different articles) the system already supports it. I'd rather build the right foundation now than migrate later.</p>
+
+    <p>For the technically curious, the stack:</p>
+
+    <ul>
+      <li><strong>Markdoc</strong> for the content format. Stripe built it to power their docs, and it gives me schema-validated custom tags without turning Markdown into a programming language</li>
+      <li><strong>TipTap</strong> for the editor. A headless rich text editor built on ProseMirror that lets me define exactly which formatting options exist and nothing more</li>
+      <li><strong>PostgreSQL</strong> for storage. Content, relationships, and vector embeddings all in one place</li>
+      <li><strong>Next.js</strong> for the frontend, <strong>FastAPI</strong> for the backend</li>
+      <li><strong>Self-hosted on Hetzner</strong> because I want my data in the EU, under EU jurisdiction, out of reach of potentially overreaching foreign governments</li>
+    </ul>
+
+    <p>Every dependency uses a permissive open-source license. This is deliberate, but that's a story for another post.</p>
+
+    <h2>Building in Public</h2>
+
+    <p>I'm going to build this in the open. Not the code, but the thinking. The architectural decisions, the trade-offs, the things that work, and (more interestingly) the things that don't.</p>
+
+    <p>Partly this is accountability. It's easy to endlessly tinker with architecture in private. It's harder to do that when you've told people you're building something.</p>
+
+    <p>Partly it's because the best technical writing I've read has always been people explaining what they're building and why. I've learned more from build logs than from documentation, and I'd like to contribute to that tradition.</p>
+
+    <p>And partly it's because I think there's a gap in the conversation about tools for publishing technical and regulatory content. The developer tooling world has incredible options for docs sites. The maritime industry has... Word documents emailed as PDF attachments. There might be a middle ground worth exploring.</p>
+
+    <h2>What's Next</h2>
+
+    <p>The first thing I need to do is design the data model. The PostgreSQL schema that everything else builds on. That's where the assembly pattern goes from a nice diagram to actual tables and relationships. I'll write about it when it's done.</p>
+
+    <p>After that: the editor schema (what formatting is allowed and what isn't), the rendering pipeline (how structured content becomes a beautiful web page), and eventually, publishing actual maritime research using the tool I built to publish it.</p>
+
+    <p>If that sounds interesting, or if you just want to watch someone over-engineer a blog in real time, the writing will be here at <a href="https://capitanroy.com">capitanroy.com</a>.</p>
+
+    <hr>
+
+    <p class="bio">I'm Roy, a Master Mariner and software engineer based in Norway. I'm the founder of Section Nine AS. You can connect with me on <a href="https://www.linkedin.com/in/capitanroy/">LinkedIn</a>.</p>
+  </article>
+
+</body>
+</html>
