@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Why I'm Building My Own Publishing Platform (Yes, I Know) / capitanroy.com</title>
-  <meta name="description" content="I want to publish maritime research online. There are approximately 4,000 tools that do this. So naturally, I'm building my own platform from scratch.">
+  <title>capitanroy.com</title>
+  <meta name="description" content="Roy - Master Mariner and software engineer. Building Manifest, a publishing platform for maritime technical documentation.">
   <meta name="author" content="Roy">
 
-  <!-- Open Graph for LinkedIn sharing -->
-  <meta property="og:title" content="Why I'm Building My Own Publishing Platform (Yes, I Know)">
-  <meta property="og:description" content="I want to publish maritime research online. There are approximately 4,000 tools that do this. So naturally, I'm building my own platform from scratch. This is not the rational choice. I'm going to do it anyway.">
-  <meta property="og:type" content="article">
+  <!-- Open Graph -->
+  <meta property="og:title" content="capitanroy.com">
+  <meta property="og:description" content="Roy - Master Mariner and software engineer. Building Manifest, a publishing platform for maritime technical documentation.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://capitanroy.com">
   <meta property="og:site_name" content="capitanroy.com">
-  <meta property="article:published_time" content="2026-02-03">
-  <meta property="article:author" content="Roy">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Why I'm Building My Own Publishing Platform (Yes, I Know)">
-  <meta name="twitter:description" content="I want to publish maritime research online. There are approximately 4,000 tools that do this. So naturally, I'm building my own platform from scratch.">
+  <meta name="twitter:title" content="capitanroy.com">
+  <meta name="twitter:description" content="Roy - Master Mariner and software engineer. Building Manifest, a publishing platform for maritime technical documentation.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +76,10 @@
       max-width: 680px;
       margin: 0 auto;
       padding: 2.5rem 1.5rem 4rem;
+    }
+
+    article + article {
+      padding-top: 0;
     }
 
     .article-meta {
@@ -171,6 +173,15 @@
       margin: 3rem 0;
     }
 
+    .post-divider {
+      border: none;
+      border-top: 2px solid var(--accent);
+      margin: 4rem 0 0 0;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
     .bio {
       font-size: 0.88rem;
       color: var(--text-light);
@@ -211,6 +222,78 @@
     <a href="/">capitanroy.com</a>
   </header>
 
+  <!-- Post 2: 4 February 2026 -->
+  <article>
+    <div class="article-meta">4 February 2026</div>
+
+    <h1>From Bridge to Build: What Happens When a Mariner Tries to Ship Software With AI</h1>
+
+    <p class="lede">I spent 15 years on the bridge of ships. DP operations, offshore support, complex systems where documentation is operational truth rather than paperwork. Manuals, capability analyses, compliance records. I know this documentation intimately. I know how it should work, what it needs to do, where existing tools fall short.</p>
+
+    <p>What I do not have is 15 years of software engineering experience.</p>
+
+    <p>I am learning. I have built small things. But I have never shipped a full-stack application from scratch. Until today.</p>
+
+    <p><strong>Manifest</strong> is a publishing platform I designed for maritime technical documentation. The core idea is that content exists as reusable blocks (sections, data tables, diagrams), and documents are assemblies that pull those blocks together. Write a section once, use it in multiple publications. Update a table, and every document referencing it reflects the change. Pin a version when you publish, so the record stays stable.</p>
+
+    <p>Today I took Manifest from a specification document and an empty repository to a working system. Database, API, admin interface, public reader, deployment configuration. 113 files. Roughly 9,400 lines of code.</p>
+
+    <p class="pull-quote">In one day.</p>
+
+    <p>I am still processing that.</p>
+
+    <h2>How this was possible</h2>
+
+    <p>I did not write most of that code by hand. The workflow was a collaboration between two AI systems and me.</p>
+
+    <p>Claude wrote the software requirements document. A comprehensive specification covering data models, API contracts, edge cases, and architectural decisions. From that document we derived a task breakdown and progress tracker that would guide implementation.</p>
+
+    <p>Then I had Codex criticize Claude's assumptions. Where had Claude been too optimistic? What edge cases were missing? What would break under real usage? We revised the plan based on that critique until we had something solid.</p>
+
+    <p>Once the specification was final, Codex implemented it. Almost one-shot. I described what needed to happen based on the spec, and Codex generated Python, TypeScript, and configuration files. I reviewed, caught issues, and directed corrections, but the implementation moved fast.</p>
+
+    <p>At the end of the day, Claude did a security audit of the codebase. That audit produced a list of issues that need fixing before Manifest can go to production.</p>
+
+    <p>I brought the domain knowledge throughout. I know how maritime documentation actually works. I know what problems needed solving. I made the decisions and caught the moments when the AI output did not match what I actually needed.</p>
+
+    <h2>What this felt like</h2>
+
+    <p>Honestly, it felt like having access to experienced collaborators who do not get tired and do not get annoyed when I ask basic questions.</p>
+
+    <p>The AI did not replace the need to understand what I was building. It replaced the years of muscle memory I do not have. The ability to quickly scaffold a FastAPI application, wire up a React frontend, configure Docker and Nginx. The things that would have taken me weeks to learn by trial and error.</p>
+
+    <p>I still had to understand the concepts. I still had to make judgment calls. But I was not bottlenecked by typing speed or syntax errors.</p>
+
+    <h2>The honest limitations</h2>
+
+    <p>This would not have worked if I did not know what I wanted to build. The AI can generate code, but it cannot tell you whether your architecture makes sense. It cannot tell you whether your data model will create problems later. It cannot tell you what good looks like in your specific domain.</p>
+
+    <p>If I did not have the domain expertise, if I did not understand maritime documentation requirements, I would have built something that looked like software but did not actually solve the problem.</p>
+
+    <p>The AI amplified what I already knew. It did not replace the need to know things.</p>
+
+    <h2>What this means</h2>
+
+    <p>Two years ago, building something like this would have required either months of self-teaching or hiring someone with the skills I lacked. The barrier was not ideas. It was implementation capacity.</p>
+
+    <p>That barrier is lower now. Dramatically lower.</p>
+
+    <p>I do not know exactly what that means for software engineering as a profession. But I know what it means for me. I can build the things I have been imagining. Not in some hypothetical future when I have learned enough. Now.</p>
+
+    <h2>What comes next</h2>
+
+    <p>Right now Manifest runs on my local machine. It is buggy. It has security holes that need closing before it can face the internet. Moving it to a production server will take time and careful work.</p>
+
+    <p>But the foundation exists. The thing I have been wanting to build for years, I built the first working version of it today. I can click through the admin interface, create content blocks, assemble them into documents, and see the result render in the reader.</p>
+
+    <p>It is not done. But it is real.</p>
+
+    <p>That feels significant.</p>
+  </article>
+
+  <hr class="post-divider">
+
+  <!-- Post 1: 3 February 2026 -->
   <article>
     <div class="article-meta">3 February 2026</div>
 
