@@ -226,9 +226,9 @@
   <article>
     <div class="article-meta">4 February 2026</div>
 
-    <h1>From Bridge to Build: What Happens When a Mariner Tries to Ship Software With AI</h1>
+    <h1>Building a Full-Stack Application in One Day Using AI-Assisted Development</h1>
 
-    <p class="lede">I spent 15 years on the bridge of ships. DP operations, offshore support, complex systems where documentation is operational truth rather than paperwork. Manuals, capability analyses, compliance records. I know this documentation intimately. I know how it should work, what it needs to do, where existing tools fall short.</p>
+    <p class="lede">I spent 15 years on the bridge of ships. DP operations, offshore support, complex systems where documentation is operational truth rather than paperwork. Manuals, capability analyses, compliance records. I understand this documentation well. I understand how it should work, what it needs to do, and where existing tools fall short.</p>
 
     <p>What I do not have is 15 years of software engineering experience.</p>
 
@@ -236,59 +236,51 @@
 
     <p><strong>Manifest</strong> is a publishing platform I designed for maritime technical documentation. The core idea is that content exists as reusable blocks (sections, data tables, diagrams), and documents are assemblies that pull those blocks together. Write a section once, use it in multiple publications. Update a table, and every document referencing it reflects the change. Pin a version when you publish, so the record stays stable.</p>
 
-    <p>Today I took Manifest from a specification document and an empty repository to a working system. Database, API, admin interface, public reader, deployment configuration. 113 files. Roughly 9,400 lines of code.</p>
+    <p>Today I took Manifest from a specification document and an empty repository to a working system. Database, API, admin interface, public reader, deployment configuration. 113 files. Roughly 9,400 lines of code. In one day.</p>
 
-    <p class="pull-quote">In one day.</p>
-
-    <p>I am still processing that.</p>
-
-    <h2>How this was possible</h2>
+    <h2>The process</h2>
 
     <p>I did not write most of that code by hand. The workflow was a collaboration between two AI systems and me.</p>
 
-    <p>Claude wrote the software requirements document. A comprehensive specification covering data models, API contracts, edge cases, and architectural decisions. From that document we derived a task breakdown and progress tracker that would guide implementation.</p>
+    <p>Claude wrote the software requirements document: a comprehensive specification covering data models, API contracts, edge cases, and architectural decisions. From that document we derived a task breakdown and progress tracker that would guide implementation.</p>
 
-    <p>Then I had Codex criticize Claude's assumptions. Where had Claude been too optimistic? What edge cases were missing? What would break under real usage? We revised the plan based on that critique until we had something solid.</p>
+    <p>I then had Codex review Claude's assumptions. Where had Claude been too optimistic? What edge cases were missing? What would break under real usage? We revised the plan based on that critique.</p>
 
-    <p>Once the specification was final, Codex implemented it. Almost one-shot. I described what needed to happen based on the spec, and Codex generated Python, TypeScript, and configuration files. I reviewed, caught issues, and directed corrections, but the implementation moved fast.</p>
+    <p>Once the specification was final, Codex implemented it. I described what needed to happen based on the spec, and Codex generated Python, TypeScript, and configuration files. I reviewed the output, identified issues, and directed corrections. The implementation moved quickly.</p>
 
-    <p>At the end of the day, Claude did a security audit of the codebase. That audit produced a list of issues that need fixing before Manifest can go to production.</p>
+    <p>At the end of the day, Claude performed a security audit of the codebase. That audit produced a list of issues that need addressing before Manifest can go to production.</p>
 
-    <p>I brought the domain knowledge throughout. I know how maritime documentation actually works. I know what problems needed solving. I made the decisions and caught the moments when the AI output did not match what I actually needed.</p>
+    <p>I contributed the domain knowledge throughout. I understand how maritime documentation actually works. I understand what problems needed solving. I made the decisions and identified the moments when the AI output did not match what I actually needed.</p>
 
-    <h2>What this felt like</h2>
+    <h2>Observations</h2>
 
-    <p>Honestly, it felt like having access to experienced collaborators who do not get tired and do not get annoyed when I ask basic questions.</p>
+    <p>The AI did not replace the need to understand what I was building. It replaced the years of implementation experience I do not have: the ability to quickly scaffold a FastAPI application, wire up a React frontend, configure Docker and Nginx. Tasks that would have taken me weeks to learn through trial and error.</p>
 
-    <p>The AI did not replace the need to understand what I was building. It replaced the years of muscle memory I do not have. The ability to quickly scaffold a FastAPI application, wire up a React frontend, configure Docker and Nginx. The things that would have taken me weeks to learn by trial and error.</p>
+    <p>I still had to understand the concepts. I still had to make judgment calls. But I was not bottlenecked by syntax or framework-specific knowledge.</p>
 
-    <p>I still had to understand the concepts. I still had to make judgment calls. But I was not bottlenecked by typing speed or syntax errors.</p>
+    <h2>Limitations</h2>
 
-    <h2>The honest limitations</h2>
+    <p>This would not have worked if I did not know what I wanted to build. The AI can generate code, but it cannot tell you whether your architecture makes sense for your use case. It cannot tell you whether your data model will create problems later. It cannot tell you what good looks like in your specific domain.</p>
 
-    <p>This would not have worked if I did not know what I wanted to build. The AI can generate code, but it cannot tell you whether your architecture makes sense. It cannot tell you whether your data model will create problems later. It cannot tell you what good looks like in your specific domain.</p>
-
-    <p>If I did not have the domain expertise, if I did not understand maritime documentation requirements, I would have built something that looked like software but did not actually solve the problem.</p>
+    <p>If I did not have domain expertise, if I did not understand maritime documentation requirements, I would have built something that looked like software but did not actually solve the problem.</p>
 
     <p>The AI amplified what I already knew. It did not replace the need to know things.</p>
 
-    <h2>What this means</h2>
+    <h2>Implications</h2>
 
     <p>Two years ago, building something like this would have required either months of self-teaching or hiring someone with the skills I lacked. The barrier was not ideas. It was implementation capacity.</p>
 
-    <p>That barrier is lower now. Dramatically lower.</p>
+    <p>That barrier is now considerably lower.</p>
 
-    <p>I do not know exactly what that means for software engineering as a profession. But I know what it means for me. I can build the things I have been imagining. Not in some hypothetical future when I have learned enough. Now.</p>
+    <p>I am uncertain what this means for software engineering as a profession. But I know what it means for me: I can build tools I have been conceptualising for years, without waiting until I have accumulated sufficient implementation experience.</p>
 
-    <h2>What comes next</h2>
+    <h2>Current status</h2>
 
-    <p>Right now Manifest runs on my local machine. It is buggy. It has security holes that need closing before it can face the internet. Moving it to a production server will take time and careful work.</p>
+    <p>Manifest currently runs on my local machine. It has bugs. It has security issues that need addressing before it can be deployed publicly. Moving it to a production server will require careful work.</p>
 
-    <p>But the foundation exists. The thing I have been wanting to build for years, I built the first working version of it today. I can click through the admin interface, create content blocks, assemble them into documents, and see the result render in the reader.</p>
+    <p>But the foundation exists. I can navigate the admin interface, create content blocks, assemble them into documents, and see the result render in the reader.</p>
 
-    <p>It is not done. But it is real.</p>
-
-    <p>That feels significant.</p>
+    <p>It is not complete. But it is functional.</p>
   </article>
 
   <hr class="post-divider">
