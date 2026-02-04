@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Bridge to Build: What Happens When a Mariner Tries to Ship Software With AI / capitanroy.com</title>
+  <meta name="description" content="I spent 15 years on the bridge of ships. What I do not have is 15 years of software engineering experience. Until today, I had never shipped a full-stack application from scratch.">
+  <meta name="author" content="Roy">
+
+  <!-- Open Graph for LinkedIn sharing -->
+  <meta property="og:title" content="From Bridge to Build: What Happens When a Mariner Tries to Ship Software With AI">
+  <meta property="og:description" content="I spent 15 years on the bridge of ships. What I do not have is 15 years of software engineering experience. Today I took Manifest from a specification document to a working system. 113 files. Roughly 9,400 lines of code. In one day.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://capitanroy.com/building-manifest-in-a-day.html">
+  <meta property="og:site_name" content="capitanroy.com">
+  <meta property="article:published_time" content="2026-02-04">
+  <meta property="article:author" content="Roy">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="From Bridge to Build: What Happens When a Mariner Tries to Ship Software With AI">
+  <meta name="twitter:description" content="I spent 15 years on the bridge of ships. What I do not have is 15 years of software engineering experience. Today I took Manifest from a specification document to a working system. In one day.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FAFAF7;
+      --text: #1E1E1E;
+      --text-light: #6B6B6B;
+      --heading: #111111;
+      --accent: #1B3A4B;
+      --rule: #E0DDD8;
+      --link-hover: #2C5F8A;
+    }
+
+    html {
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-optical-sizing: auto;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      border-top: 4px solid var(--accent);
+    }
+
+    .site-header {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+    }
+
+    .site-header a {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .site-header a:hover {
+      color: var(--text);
+    }
+
+    article {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .article-meta {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--heading);
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 650;
+      line-height: 1.3;
+      color: var(--heading);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.005em;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+    }
+
+    .lede {
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+
+    strong {
+      font-weight: 650;
+      color: var(--heading);
+    }
+
+    a {
+      color: var(--text);
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+
+    a:hover {
+      text-decoration-color: var(--link-hover);
+      color: var(--link-hover);
+    }
+
+    ul {
+      margin-bottom: 1.15rem;
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 0.6rem;
+      padding-left: 0.3rem;
+    }
+
+    li::marker {
+      color: var(--text-light);
+    }
+
+    .pull-quote {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--heading);
+      margin: 2rem 0;
+    }
+
+    .dialogue {
+      border-left: 2px solid var(--rule);
+      padding-left: 1.2rem;
+      margin: 1.5rem 0;
+      color: var(--text);
+    }
+
+    .dialogue p:last-child {
+      margin-bottom: 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 3rem 0;
+    }
+
+    .bio {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .bio a {
+      color: var(--text-light);
+    }
+
+    .bio a:hover {
+      color: var(--link-hover);
+    }
+
+    @media (max-width: 600px) {
+      html {
+        font-size: 17px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .site-header {
+        padding-top: 1.8rem;
+      }
+
+      article {
+        padding: 1.8rem 1.25rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/">capitanroy.com</a>
+  </header>
+
+  <article>
+    <div class="article-meta">4 February 2026</div>
+
+    <h1>From Bridge to Build: What Happens When a Mariner Tries to Ship Software With AI</h1>
+
+    <p class="lede">I spent 15 years on the bridge of ships. DP operations, offshore support, complex systems where documentation is operational truth rather than paperwork. Manuals, capability analyses, compliance records. I know this documentation intimately. I know how it should work, what it needs to do, where existing tools fall short.</p>
+
+    <p>What I do not have is 15 years of software engineering experience.</p>
+
+    <p>I am learning. I have built small things. But I have never shipped a full-stack application from scratch. Until today.</p>
+
+    <p><strong>Manifest</strong> is a publishing platform I designed for maritime technical documentation. The core idea is that content exists as reusable blocks (sections, data tables, diagrams), and documents are assemblies that pull those blocks together. Write a section once, use it in multiple publications. Update a table, and every document referencing it reflects the change. Pin a version when you publish, so the record stays stable.</p>
+
+    <p>Today I took Manifest from a specification document and an empty repository to a working system. Database, API, admin interface, public reader, deployment configuration. 113 files. Roughly 9,400 lines of code.</p>
+
+    <p class="pull-quote">In one day.</p>
+
+    <p>I am still processing that.</p>
+
+    <h2>How this was possible</h2>
+
+    <p>I did not write most of that code by hand. The workflow was a collaboration between two AI systems and me.</p>
+
+    <p>Claude wrote the software requirements document. A comprehensive specification covering data models, API contracts, edge cases, and architectural decisions. From that document we derived a task breakdown and progress tracker that would guide implementation.</p>
+
+    <p>Then I had Codex criticize Claude's assumptions. Where had Claude been too optimistic? What edge cases were missing? What would break under real usage? We revised the plan based on that critique until we had something solid.</p>
+
+    <p>Once the specification was final, Codex implemented it. Almost one-shot. I described what needed to happen based on the spec, and Codex generated Python, TypeScript, and configuration files. I reviewed, caught issues, and directed corrections, but the implementation moved fast.</p>
+
+    <p>At the end of the day, Claude did a security audit of the codebase. That audit produced a list of issues that need fixing before Manifest can go to production.</p>
+
+    <p>I brought the domain knowledge throughout. I know how maritime documentation actually works. I know what problems needed solving. I made the decisions and caught the moments when the AI output did not match what I actually needed.</p>
+
+    <h2>What this felt like</h2>
+
+    <p>Honestly, it felt like having access to experienced collaborators who do not get tired and do not get annoyed when I ask basic questions.</p>
+
+    <p>The AI did not replace the need to understand what I was building. It replaced the years of muscle memory I do not have. The ability to quickly scaffold a FastAPI application, wire up a React frontend, configure Docker and Nginx. The things that would have taken me weeks to learn by trial and error.</p>
+
+    <p>I still had to understand the concepts. I still had to make judgment calls. But I was not bottlenecked by typing speed or syntax errors.</p>
+
+    <h2>The honest limitations</h2>
+
+    <p>This would not have worked if I did not know what I wanted to build. The AI can generate code, but it cannot tell you whether your architecture makes sense. It cannot tell you whether your data model will create problems later. It cannot tell you what good looks like in your specific domain.</p>
+
+    <p>If I did not have the domain expertise, if I did not understand maritime documentation requirements, I would have built something that looked like software but did not actually solve the problem.</p>
+
+    <p>The AI amplified what I already knew. It did not replace the need to know things.</p>
+
+    <h2>What this means</h2>
+
+    <p>Two years ago, building something like this would have required either months of self-teaching or hiring someone with the skills I lacked. The barrier was not ideas. It was implementation capacity.</p>
+
+    <p>That barrier is lower now. Dramatically lower.</p>
+
+    <p>I do not know exactly what that means for software engineering as a profession. But I know what it means for me. I can build the things I have been imagining. Not in some hypothetical future when I have learned enough. Now.</p>
+
+    <h2>What comes next</h2>
+
+    <p>Right now Manifest runs on my local machine. It is buggy. It has security holes that need closing before it can face the internet. Moving it to a production server will take time and careful work.</p>
+
+    <p>But the foundation exists. The thing I have been wanting to build for years, I built the first working version of it today. I can click through the admin interface, create content blocks, assemble them into documents, and see the result render in the reader.</p>
+
+    <p>It is not done. But it is real.</p>
+
+    <p>That feels significant.</p>
+
+    <hr>
+
+    <p class="bio">I'm Roy, a Master Mariner and software engineer based in Norway. I'm the founder of Section Nine AS. You can connect with me on <a href="https://www.linkedin.com/in/capitanroy/">LinkedIn</a>.</p>
+  </article>
+
+</body>
+</html>
